@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Outfit', sans-serif;
+    @apply bg-slate-50 text-slate-900 transition-colors duration-300;
+  }
+  
+  html.dark body {
+    @apply bg-[#0b1329] text-slate-100;
+  }
+}
+
+/* Material Design and Custom Premium Styles */
+:root {
+  --material-blue: #1a73e8;
+  --material-blue-hover: #1557b0;
+  --material-bg-light: #f8fafd;
+  --material-bg-dark: #0f172a;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  @apply bg-slate-700;
+}
+
+/* Micro-animations and Smooth Transitions */
+.hover-scale {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-scale:hover {
+  transform: translateY(-2px) scale(1.01);
+  @apply shadow-lg;
+}
+
+/* Sidebar Active Indicator Animation */
+.sidebar-indicator {
+  transition: width 0.2s ease, opacity 0.2s ease;
+}
+
+/* Loading Spinner */
+.loader {
+  border: 3px solid rgba(26, 115, 232, 0.1);
+  border-radius: 50%;
+  border-top: 3px solid var(--material-blue);
+  width: 24px;
+  height: 24px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Gradient backgrounds for premium dashboard headers */
+.premium-gradient {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+}
+
+html.dark .premium-gradient {
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+}
+
+.card-glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+html.dark .card-glass {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Form inputs styling */
+.form-input {
+  @apply w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-200 text-sm text-slate-800 caret-slate-800 placeholder-slate-400;
+}
+
+html.dark .form-input {
+  background-color: #0f172a !important; /* dark slate background */
+  color: #ffffff !important; /* white input text */
+  caret-color: #ffffff !important; /* white cursor */
+  border-color: #1e293b !important;
+}
+
+html.dark .form-input::placeholder {
+  color: #a0a0a0 !important; /* light gray placeholder */
+}
+
+/* Dropdown option background inside dark inputs */
+html.dark select.form-input option {
+  background-color: #0f172a !important;
+  color: #ffffff !important;
+}
+
+/* Force all form labels to be white in dark mode for optimal contrast */
+html.dark label {
+  color: #ffffff !important;
+}
+
